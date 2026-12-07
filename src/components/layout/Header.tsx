@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { Command, FileText, Github, Linkedin, Mail, Menu } from "lucide-react";
+import { Command, Github, Linkedin, Mail, Menu } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import BookCall from "@/components/ui/BookCall";
@@ -81,7 +81,7 @@ export default function Header() {
 
       <motion.p {...fade(0.35)} className="mt-8 max-w-[38rem] text-[16px] leading-[1.75] text-muted sm:text-[17px]">
         AI engineer from India. I like taking an idea from a notebook to <span className="text-fg">something people can actually use</span>,
-        and I spend my spare time in <span className="text-fg">C++ open source</span>.
+        and I spend my spare time contributing to <span className="text-fg">C++ and Python open source</span>.
       </motion.p>
 
       <motion.div {...fade(0.45)} className="mt-7 flex flex-wrap items-center gap-2.5">
@@ -96,14 +96,6 @@ export default function Header() {
           className="inline-flex h-10 items-center gap-2 rounded-lg border border-line-strong bg-elev px-4 text-[13.5px] text-muted transition-colors hover:border-subtle hover:text-fg"
         >
           <Mail size={14} /> Send an email
-        </a>
-        <a
-          href={d.resume}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex h-10 items-center gap-2 rounded-lg border border-line-strong bg-elev px-4 text-[13.5px] text-muted transition-colors hover:border-subtle hover:text-fg"
-        >
-          <FileText size={14} /> Résumé
         </a>
       </motion.div>
 

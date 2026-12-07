@@ -11,7 +11,6 @@ export const portfolioData: PortfolioData = {
   github: "https://github.com/Chaturvediharsh123",
   githubUser: "Chaturvediharsh123",
   linkedin: "https://www.linkedin.com/in/harsh-chaturvedi-537589292/",
-  resume: "/resume.pdf",
   // Your Cal.com event, as "username/event-slug". Until it is set, "Book a call" opens email instead.
   calLink: "harsh-chaturvedi-dvjg4d",
   intro:

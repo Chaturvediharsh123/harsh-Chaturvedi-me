@@ -13,7 +13,7 @@ import Skills from "@/components/sections/Skills";
 import CommandMenu from "@/components/ui/CommandMenu";
 import HandCursor from "@/components/ui/HandCursor";
 import CastleBanner from "@/components/ui/CastleBanner";
-import FireflyField from "@/components/ui/FireflyField";
+import AuroraSky from "@/components/ui/AuroraSky";
 import { portfolioData } from "@/data/portfolio";
 import {
   getContributionCalendar,
@@ -54,7 +54,7 @@ export default async function Home() {
 
   return (
     <>
-      <FireflyField />
+      <AuroraSky />
       <HandCursor />
       <CommandMenu />
       <TopBar />

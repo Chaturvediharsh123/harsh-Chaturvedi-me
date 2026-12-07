@@ -7,7 +7,7 @@ const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono"
 const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-instrument-serif", display: "swap" });
 
 const description =
-  "AI engineer building RAG systems, agents, computer vision and the backends that ship them. Open source contributor to google/benchmark and LLVM.";
+  "AI engineer building RAG systems, agents, computer vision and the backends that ship them. Open source contributor in C++ and Python: google/benchmark, LLVM and SynapseKit.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.harshchaturvedi.me"),
