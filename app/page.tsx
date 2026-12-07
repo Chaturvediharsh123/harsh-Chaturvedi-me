@@ -12,7 +12,7 @@ import Skills from "@/components/sections/Skills";
 import CommandMenu from "@/components/ui/CommandMenu";
 import HandCursor from "@/components/ui/HandCursor";
 import CastleBanner from "@/components/ui/CastleBanner";
-import WebField from "@/components/ui/WebField";
+import FireflyField from "@/components/ui/FireflyField";
 import { portfolioData } from "@/data/portfolio";
 import { getContributionCalendar, getOpenSource, getRecentActivity, getRepoStats } from "@/lib/github";
 
@@ -42,7 +42,7 @@ export default async function Home() {
 
   return (
     <>
-      <WebField />
+      <FireflyField />
       <HandCursor />
       <CommandMenu />
       <div className="relative z-10 mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">

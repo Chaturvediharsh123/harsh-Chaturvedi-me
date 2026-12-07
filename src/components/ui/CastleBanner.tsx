@@ -30,6 +30,7 @@ export default function CastleBanner({ timeZone }: { timeZone: string }) {
     let h = 0;
     let raf = 0;
     let visible = true;
+    let lastT = 0;
     let light = false;
     let accent = "198,243,107";
     let drops: Drop[] = [];
@@ -204,10 +205,13 @@ export default function CastleBanner({ timeZone }: { timeZone: string }) {
 
     const draw = (t: number) => {
       const time = t / 1000;
-      const motion = reduce ? 0 : 1;
+      // Rain keeps falling even with reduced motion (just slower); only lightning is skipped.
+      const motion = reduce ? 0.4 : 1;
+      const step = lastT ? Math.min(3, (t - lastT) / 16.67) : 1;
+      lastT = t;
       par.x += ((mouse.on ? mouse.x - 0.5 : 0) - par.x) * 0.05;
       par.y += ((mouse.on ? mouse.y - 0.5 : 0) - par.y) * 0.05;
-      if (motion && t > storm.next) {
+      if (!reduce && t > storm.next) {
         if (storm.next === 0) storm.next = t + 2500;
         else strike(t);
       }
@@ -249,7 +253,7 @@ export default function CastleBanner({ timeZone }: { timeZone: string }) {
 
       // drifting clouds
       for (const c of clouds) {
-        c.x -= c.v * motion;
+        c.x -= c.v * motion * step;
         if (c.x < -c.r * 2) c.x = w + c.r * 2;
         const cx = c.x - par.x * 20;
         const g = ctx.createRadialGradient(cx, c.y, 0, cx, c.y, c.r);
@@ -341,12 +345,10 @@ export default function CastleBanner({ timeZone }: { timeZone: string }) {
       ctx.lineWidth = 1;
       ctx.beginPath();
       for (const d of drops) {
-        if (motion) {
-          d.y += d.v;
-          d.x += d.v * wind;
-        }
+        d.y += d.v * motion * step;
+        d.x += d.v * wind * motion * step;
         if (d.y > h * 0.92) {
-          if (motion && Math.random() < 0.3) splashes.push({ x: d.x, y: h * 0.9 + Math.random() * h * 0.08, born: t });
+          if (Math.random() < 0.3) splashes.push({ x: d.x, y: h * 0.9 + Math.random() * h * 0.08, born: t });
           d.y = -d.len - Math.random() * h * 0.3;
           d.x = Math.random() * w * 1.2 - w * 0.2 * Math.sign(wind);
         }
@@ -376,14 +378,14 @@ export default function CastleBanner({ timeZone }: { timeZone: string }) {
     };
 
     const loop = (t: number) => {
-      if (visible) draw(t);
+      if (visible && !document.hidden) draw(t);
+      else lastT = 0;
       raf = requestAnimationFrame(loop);
     };
 
     readTheme();
     resize();
-    if (reduce) draw(0);
-    else raf = requestAnimationFrame(loop);
+    raf = requestAnimationFrame(loop);
 
     const onMove = (e: PointerEvent) => {
       const r = wrap.getBoundingClientRect();
@@ -397,14 +399,8 @@ export default function CastleBanner({ timeZone }: { timeZone: string }) {
     const onClick = () => {
       if (!reduce) strike(performance.now());
     };
-    const onTheme = () => {
-      readTheme();
-      if (reduce) draw(0);
-    };
-    const ro = new ResizeObserver(() => {
-      resize();
-      if (reduce) draw(0);
-    });
+    const onTheme = () => readTheme();
+    const ro = new ResizeObserver(() => resize());
     ro.observe(wrap);
     const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
     io.observe(wrap);
