@@ -1,57 +1,24 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { Award, Github, GraduationCap, Trophy } from "lucide-react";
-import GlassCard from "@/components/ui/GlassCard";
-import SectionHeader from "@/components/ui/SectionHeader";
+import { Trophy } from "lucide-react";
+import Reveal from "@/components/ui/Reveal";
+import Section from "@/components/ui/Section";
+import Spotlight from "@/components/ui/Spotlight";
 import { portfolioData } from "@/data/portfolio";
-import type { LucideIcon } from "lucide-react";
-
-const iconMap: Record<string, LucideIcon> = {
-  Trophy,
-  Award,
-  GraduationCap,
-  Github,
-};
 
 export default function Achievements() {
   return (
-    <section id="achievements" className="relative py-16 md:py-20">
-      <div className="mx-auto max-w-6xl px-4 md:px-6">
-        <SectionHeader
-          label="Achievements"
-          title="A few proud moments."
-          description="Recognition for the work, plus the habits that keep it moving forward."
-        />
-
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {portfolioData.achievements.map((achievement, index) => {
-            const Icon = iconMap[achievement.icon] || Trophy;
-
-            return (
-              <motion.div
-                key={achievement.title}
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: index * 0.1 }}
-              >
-                <GlassCard hover className="h-full p-6 text-center">
-                  <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#e7efe5] text-[#0e6b4f]">
-                    <Icon size={28} />
-                  </div>
-                  <h3 className="font-semibold text-[#162019]">{achievement.title}</h3>
-                  {achievement.description && (
-                    <p className="mt-2 text-sm leading-relaxed text-[#5d655e]">
-                      {achievement.description}
-                    </p>
-                  )}
-                </GlassCard>
-              </motion.div>
-            );
-          })}
-        </div>
+    <Section id="achievements" index="06" title="Hackathons">
+      <div className="grid gap-3 sm:grid-cols-2">
+        {portfolioData.achievements.map((a, i) => (
+          <Reveal key={a.event} delay={i * 0.06}>
+            <Spotlight className="h-full rounded-xl border border-line bg-elev p-5">
+              <Trophy size={16} className="text-accent-text" />
+              <p className="mt-4 text-[15px] font-medium text-fg">{a.title}</p>
+              <p className="mt-0.5 text-[14.5px] text-muted">{a.event}</p>
+              <p className="mt-3 text-[13px] leading-relaxed text-subtle">{a.description}</p>
+            </Spotlight>
+          </Reveal>
+        ))}
       </div>
-    </section>
+    </Section>
   );
 }

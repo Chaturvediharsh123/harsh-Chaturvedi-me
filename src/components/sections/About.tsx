@@ -1,94 +1,72 @@
-"use client";
+import CountUp from "@/components/ui/CountUp";
+import Reveal from "@/components/ui/Reveal";
+import { portfolioData as d } from "@/data/portfolio";
 
-import { motion } from "framer-motion";
-import { Brain, Code2, Rocket } from "lucide-react";
-import GlassCard from "@/components/ui/GlassCard";
-import SectionHeader from "@/components/ui/SectionHeader";
-import { portfolioData } from "@/data/portfolio";
+type Upstream = { merged: number; mergedIn: string[]; open: number; openIn: string[] };
+type Props = { contributions: number | null; activeDays: number | null; upstream: Upstream; topStars: number | null };
 
-const highlights = [
-  {
-    icon: Brain,
-    title: "AI & ML Expertise",
-    description: "Deep learning, NLP, and intelligent system design",
-  },
-  {
-    icon: Code2,
-    title: "Full-Stack AI Dev",
-    description: "FastAPI backends with production-ready AI pipelines",
-  },
-  {
-    icon: Rocket,
-    title: "Real-World Impact",
-    description: "Healthcare, safety, and accessibility applications",
-  },
-];
+const repoLink = (full: string) => (
+  <a
+    key={full}
+    href={`https://github.com/${full}`}
+    target="_blank"
+    rel="noreferrer"
+    className="text-fg underline decoration-line-strong decoration-1 underline-offset-[5px] transition-colors hover:decoration-accent"
+  >
+    {full}
+  </a>
+);
 
-export default function About() {
+const joinNodes = (nodes: React.ReactNode[]) =>
+  nodes.flatMap((n, i) => (i === 0 ? [n] : i === nodes.length - 1 ? [" and ", n] : [", ", n]));
+
+export default function About({ contributions, activeDays, upstream, topStars }: Props) {
+  const stats = [
+    { value: upstream.merged, label: "PRs merged upstream" },
+    topStars ? { value: Math.round(topStars / 1000), suffix: "k★", label: "stars on a repo I've merged into" } : null,
+    contributions ? { value: contributions, label: "contributions this year" } : null,
+    activeDays ? { value: activeDays, label: "days with commits" } : null,
+  ].filter(Boolean) as { value: number; suffix?: string; label: string }[];
+
   return (
-    <section id="about" className="relative py-16 md:py-20">
-      <div className="mx-auto max-w-6xl px-4 md:px-6">
-        <SectionHeader
-          label="About Me"
-          title="Curiosity, engineered into useful products."
-          description="I enjoy turning ambitious AI ideas into clear, capable experiences people can actually use."
-        />
+    <section id="about" className="scroll-mt-20 pt-6 pb-10 lg:pt-14">
+      <Reveal>
+        <p className="font-serif text-[1.85rem] leading-[1.2] tracking-[-0.01em] text-fg sm:text-[2.1rem]">
+          {d.intro.split(":")[0]}: <em className="text-muted">{d.intro.split(":")[1]?.trim()}</em>
+        </p>
+      </Reveal>
 
-        <div className="grid items-center gap-12 lg:grid-cols-2">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <GlassCard className="p-8 md:p-10">
-              <p className="text-lg leading-relaxed text-[#4e574f]">
-                {portfolioData.about}
-              </p>
-              <div className="mt-8 grid grid-cols-2 gap-4">
-                <div className="rounded-xl border border-[#d8d4ca] bg-[#f4f1ea] p-4 text-center">
-                  <p className="text-2xl font-bold text-[#0e6b4f]">25+</p>
-                  <p className="mt-1 text-xs text-[#5d655e]">GitHub Projects</p>
-                </div>
-                <div className="rounded-xl border border-[#d8d4ca] bg-[#f4f1ea] p-4 text-center">
-                  <p className="text-2xl font-bold text-[#0e6b4f]">8.5</p>
-                  <p className="mt-1 text-xs text-[#5d655e]">CGPA</p>
-                </div>
-                <div className="rounded-xl border border-[#d8d4ca] bg-[#f4f1ea] p-4 text-center">
-                  <p className="text-2xl font-bold text-[#0e6b4f]">5+</p>
-                  <p className="mt-1 text-xs text-[#5d655e]">AI Domains</p>
-                </div>
-                <div className="rounded-xl border border-[#d8d4ca] bg-[#f4f1ea] p-4 text-center">
-                  <p className="text-2xl font-bold text-[#0e6b4f]">2</p>
-                  <p className="mt-1 text-xs text-[#5d655e]">Hackathon Awards</p>
-                </div>
-              </div>
-            </GlassCard>
-          </motion.div>
+      <Reveal delay={0.08} className="mt-8 space-y-3 text-[16.5px] leading-[1.8] text-muted">
+        <p>
+          In open source I&apos;ve landed{" "}
+          <strong className="font-medium text-fg">
+            {upstream.merged} pull request{upstream.merged === 1 ? "" : "s"}
+          </strong>{" "}
+          in {joinNodes(upstream.mergedIn.map(repoLink))}
+          {upstream.open > 0 ? (
+            <>
+              , with <strong className="font-medium text-fg">{upstream.open} more in review</strong> at {joinNodes(upstream.openIn.map(repoLink))}
+            </>
+          ) : null}
+          .
+        </p>
+        <p>
+          Right now I&apos;m an <strong className="font-medium text-fg">AI/ML Engineer Intern at Foundry &amp; Loop</strong> and working with{" "}
+          <strong className="font-medium text-fg">Zoolarity Labs</strong>. Before that I was an AI Engineering Intern at HabileLabs, shipping a RAG
+          assistant over company HR documents. I study Artificial Intelligence at BIT Mesra.
+        </p>
+      </Reveal>
 
-          <div className="space-y-4">
-            {highlights.map((item, index) => (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, x: 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-              >
-                <GlassCard hover className="flex items-start gap-4 p-6">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#e7efe5] text-[#0e6b4f]">
-                    <item.icon size={24} />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-[#162019]">{item.title}</h3>
-                    <p className="mt-1 text-sm text-[#5d655e]">{item.description}</p>
-                  </div>
-                </GlassCard>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </div>
+      {stats.length > 0 && (
+        <Reveal delay={0.14} className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-4">
+          {stats.map((s) => (
+            <div key={s.label} className="bg-bg px-4 py-5">
+              <CountUp value={s.value} suffix={s.suffix} className="block font-serif text-[2.4rem] leading-none text-fg tabular-nums" />
+              <span className="mt-2 block font-mono text-[10.5px] leading-snug text-subtle">{s.label}</span>
+            </div>
+          ))}
+        </Reveal>
+      )}
     </section>
   );
 }

@@ -1,58 +1,71 @@
-export interface Skill {
-  name: string;
-  level: number;
-}
-
-export interface SkillCategory {
-  title: string;
-  icon: string;
-  skills: Skill[];
-}
+export type ProjectCategory = "Agents & LLMs" | "Computer Vision" | "Health & Science" | "Machine Learning";
 
 export interface Project {
   id: string;
   title: string;
-  description: string;
-  technologies: string[];
-  githubUrl: string;
-  stars?: number;
-  language?: string;
+  /** One line that says what it does. */
+  tagline: string;
+  problem: string;
+  approach: string;
+  stack: string[];
+  /** Repository name under the GitHub user. Used for live stars and dates. */
+  repo: string;
+  categories: ProjectCategory[];
+  year: string;
   featured?: boolean;
+  /** Stages drawn as the animated diagram on featured cards. */
+  pipeline?: string[];
+  demoUrl?: string;
+  /** Optional screenshot in /public, shown instead of the diagram. */
+  image?: string;
 }
 
 export interface Experience {
   id: string;
-  role: string;
+  /** Leave out to show only the organization. */
+  role?: string;
   organization: string;
+  url?: string;
   period: string;
-  description: string;
-  technologies: string[];
+  location?: string;
+  points: string[];
+  stack: string[];
 }
 
 export interface Achievement {
   title: string;
-  description?: string;
-  icon: string;
+  event: string;
+  description: string;
+}
+
+export interface SkillGroup {
+  label: string;
+  items: string[];
 }
 
 export interface SocialLink {
   name: string;
   url: string;
-  icon: string;
+  handle: string;
 }
 
 export interface PortfolioData {
   name: string;
-  title: string;
-  tagline: string;
-  about: string;
-  email: string;
+  shortName: string;
+  role: string;
   location: string;
+  timezone: string;
+  status: string;
+  email: string;
   github: string;
-  linkedin?: string;
-  typingPhrases: string[];
-  skillCategories: SkillCategory[];
+  githubUser: string;
+  linkedin: string;
+  resume: string;
+  /** Cal.com booking link, e.g. "your-username/intro-call". Empty falls back to email. */
+  calLink: string;
+  intro: string;
   experiences: Experience[];
   achievements: Achievement[];
-  socialLinks: SocialLink[];
+  skills: SkillGroup[];
+  socials: SocialLink[];
 }

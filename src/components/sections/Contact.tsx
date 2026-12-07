@@ -1,187 +1,59 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { Github, Linkedin, Mail, MapPin, Send } from "lucide-react";
-import GlassCard from "@/components/ui/GlassCard";
-import SectionHeader from "@/components/ui/SectionHeader";
-import { portfolioData } from "@/data/portfolio";
-import { useState } from "react";
+import { ArrowUpRight, Mail } from "lucide-react";
+import BookCall from "@/components/ui/BookCall";
+import CopyEmail from "@/components/ui/CopyEmail";
+import LocalTime from "@/components/ui/LocalTime";
+import Magnetic from "@/components/ui/Magnetic";
+import Reveal from "@/components/ui/Reveal";
+import Section from "@/components/ui/Section";
+import { portfolioData as d } from "@/data/portfolio";
 
 export default function Contact() {
-  const [formState, setFormState] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const mailtoLink = `mailto:${portfolioData.email}?subject=Portfolio Contact from ${formState.name}&body=${encodeURIComponent(formState.message)}\n\nFrom: ${formState.email}`;
-    window.location.href = mailtoLink;
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 3000);
-  };
-
-  const contactInfo = [
-    {
-      icon: Mail,
-      label: "Email",
-      value: portfolioData.email,
-      href: `mailto:${portfolioData.email}`,
-    },
-    {
-      icon: Github,
-      label: "GitHub",
-      value: "@Chaturvediharsh123",
-      href: portfolioData.github,
-    },
-    {
-      icon: Linkedin,
-      label: "LinkedIn",
-      value: "Harsh Chaturvedi",
-      href: portfolioData.linkedin,
-    },
-    {
-      icon: MapPin,
-      label: "Location",
-      value: portfolioData.location,
-      href: undefined,
-    },
-  ];
-
   return (
-    <section id="contact" className="relative py-16 md:py-20">
-      <div className="mx-auto max-w-6xl px-4 md:px-6">
-        <SectionHeader
-          label="Contact"
-          title="Let’s make something useful."
-          description="Open to AI engineering roles, internships, and thoughtful collaboration."
+    <Section id="contact" index="07" title="Contact">
+      <Reveal>
+        <p className="max-w-lg font-serif text-[clamp(2rem,5vw,2.8rem)] leading-[1.08] tracking-[-0.01em] text-fg">
+          Building something with AI? <em className="text-muted">I&apos;d like to hear about it.</em>
+        </p>
+        <p className="mt-4 max-w-md text-[15.5px] leading-relaxed text-muted">
+          Internships, full-time roles, open source, or a hackathon team. Pick a time that works for you, or drop me an email. It&apos;s{" "}
+          <LocalTime timeZone={d.timezone} className="font-mono text-fg tabular-nums" /> for me right now.
+        </p>
+      </Reveal>
+      <Reveal delay={0.08} className="mt-7 flex flex-wrap items-center gap-2.5">
+        <Magnetic>
+          <BookCall
+            label="Book a 15-min intro call"
+            className="group inline-flex h-11 items-center gap-2 rounded-full bg-fg px-5 text-sm font-medium text-bg transition-opacity hover:opacity-90"
+          />
+        </Magnetic>
+        <a
+          href={`mailto:${d.email}`}
+          className="inline-flex h-11 items-center gap-2 rounded-full border border-line-strong px-4 text-sm text-muted transition-colors hover:text-fg"
+        >
+          <Mail size={15} /> Email me
+        </a>
+        <CopyEmail
+          email={d.email}
+          className="inline-flex h-10 items-center gap-2 rounded-full border border-line-strong px-4 text-sm text-muted transition-colors hover:border-line-strong hover:text-fg"
         />
-
-        <div className="grid gap-8 lg:grid-cols-5">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="space-y-4 lg:col-span-2"
+      </Reveal>
+      <Reveal delay={0.14} className="mt-10 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-3">
+        {d.socials.map((s) => (
+          <a
+            key={s.name}
+            href={s.url}
+            target={s.url.startsWith("http") ? "_blank" : undefined}
+            rel="noreferrer"
+            className="group flex items-center justify-between bg-elev px-4 py-3.5 transition-colors hover:bg-soft"
           >
-            {contactInfo.map((item) => (
-              <GlassCard key={item.label} hover className="p-5">
-                {item.href ? (
-                  <a
-                    href={item.href}
-                    target={item.href.startsWith("http") ? "_blank" : undefined}
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-4 transition-colors hover:text-[#0e6b4f]"
-                  >
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#e7efe5] text-[#0e6b4f]">
-                      <item.icon size={20} />
-                    </div>
-                    <div>
-                      <p className="text-xs text-[#5d655e]">{item.label}</p>
-                      <p className="font-medium text-[#162019]">{item.value}</p>
-                    </div>
-                  </a>
-                ) : (
-                  <div className="flex items-center gap-4">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#e7efe5] text-[#0e6b4f]">
-                      <item.icon size={20} />
-                    </div>
-                    <div>
-                      <p className="text-xs text-[#5d655e]">{item.label}</p>
-                      <p className="font-medium text-[#162019]">{item.value}</p>
-                    </div>
-                  </div>
-                )}
-              </GlassCard>
-            ))}
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="lg:col-span-3"
-          >
-            <GlassCard className="p-6 md:p-8">
-              <form onSubmit={handleSubmit} className="space-y-5">
-                <div className="grid gap-5 sm:grid-cols-2">
-                  <div>
-                    <label
-                      htmlFor="name"
-                      className="mb-2 block text-sm font-medium text-[#4e574f]"
-                    >
-                      Name
-                    </label>
-                    <input
-                      id="name"
-                      type="text"
-                      required
-                      value={formState.name}
-                      onChange={(e) =>
-                        setFormState({ ...formState, name: e.target.value })
-                      }
-                      className="w-full rounded-xl border border-[#d8d4ca] bg-[#f4f1ea] px-4 py-3 text-[#162019] placeholder-[#899088] outline-none transition-colors focus:border-[#0e6b4f] focus:ring-1 focus:ring-[#0e6b4f]/20"
-                      placeholder="Your name"
-                    />
-                  </div>
-                  <div>
-                    <label
-                      htmlFor="email"
-                      className="mb-2 block text-sm font-medium text-[#4e574f]"
-                    >
-                      Email
-                    </label>
-                    <input
-                      id="email"
-                      type="email"
-                      required
-                      value={formState.email}
-                      onChange={(e) =>
-                        setFormState({ ...formState, email: e.target.value })
-                      }
-                      className="w-full rounded-xl border border-[#d8d4ca] bg-[#f4f1ea] px-4 py-3 text-[#162019] placeholder-[#899088] outline-none transition-colors focus:border-[#0e6b4f] focus:ring-1 focus:ring-[#0e6b4f]/20"
-                      placeholder="you@email.com"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="message"
-                    className="mb-2 block text-sm font-medium text-[#4e574f]"
-                  >
-                    Message
-                  </label>
-                  <textarea
-                    id="message"
-                    required
-                    rows={5}
-                    value={formState.message}
-                    onChange={(e) =>
-                      setFormState({ ...formState, message: e.target.value })
-                    }
-                    className="w-full resize-none rounded-xl border border-[#d8d4ca] bg-[#f4f1ea] px-4 py-3 text-[#162019] placeholder-[#899088] outline-none transition-colors focus:border-[#0e6b4f] focus:ring-1 focus:ring-[#0e6b4f]/20"
-                    placeholder="Tell me about your project or opportunity..."
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  className="group flex w-full items-center justify-center gap-2 rounded-full bg-[#162019] px-6 py-3.5 text-sm font-semibold text-white transition-all hover:bg-[#0e6b4f] sm:w-auto"
-                >
-                  <Send
-                    size={18}
-                    className="transition-transform group-hover:translate-x-0.5"
-                  />
-                  {submitted ? "Opening email client..." : "Send Message"}
-                </button>
-              </form>
-            </GlassCard>
-          </motion.div>
-        </div>
-      </div>
-    </section>
+            <span>
+              <span className="block text-[14.5px] text-fg">{s.name}</span>
+              <span className="block max-w-[11rem] truncate font-mono text-[11px] text-subtle">{s.handle}</span>
+            </span>
+            <ArrowUpRight size={14} className="text-subtle transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-fg" />
+          </a>
+        ))}
+      </Reveal>
+    </Section>
   );
 }
