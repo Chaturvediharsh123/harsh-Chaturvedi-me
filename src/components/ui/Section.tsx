@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Reveal from "./Reveal";
+import Rule from "./Rule";
 
 type Props = {
   id: string;
@@ -9,14 +10,15 @@ type Props = {
   children: ReactNode;
 };
 
-/** Editorial section: small mono index, large serif italic title, hairline rule. */
+/** A section of the column: dotted rule on top, small mono index, bold title. */
 export default function Section({ id, index, title, aside, children }: Props) {
   return (
-    <section id={id} className="relative scroll-mt-20 py-14 md:py-20">
-      <Reveal className="mb-9 flex flex-wrap items-end justify-between gap-x-4 gap-y-2 border-b border-line pb-4">
+    <section id={id} className="relative scroll-mt-16 px-5 py-14 sm:px-8 md:py-16">
+      <Rule />
+      <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
         <h2 className="flex items-baseline gap-3 whitespace-nowrap">
-          <span className="font-mono text-[11px] text-subtle">§{index}</span>
-          <span className="font-serif text-[2.3rem] italic md:text-[2.6rem] leading-none tracking-[-0.01em] text-fg">{title}</span>
+          <span className="font-mono text-[11px] text-subtle">{index}</span>
+          <span className="text-[1.65rem] leading-none font-bold tracking-[-0.03em] text-fg md:text-[1.9rem]">{title}</span>
         </h2>
         {aside ? <div className="pb-0.5 font-mono text-[11px] text-muted">{aside}</div> : null}
       </Reveal>

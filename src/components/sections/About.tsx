@@ -1,4 +1,5 @@
 import CountUp from "@/components/ui/CountUp";
+import Rule from "@/components/ui/Rule";
 import Reveal from "@/components/ui/Reveal";
 import { portfolioData as d } from "@/data/portfolio";
 
@@ -29,9 +30,10 @@ export default function About({ contributions, activeDays, upstream, topStars }:
   ].filter(Boolean) as { value: number; suffix?: string; label: string }[];
 
   return (
-    <section id="about" className="scroll-mt-20 pt-6 pb-10 lg:pt-14">
+    <section id="about" className="relative scroll-mt-16 px-5 pt-12 pb-12 sm:px-8 md:pt-14">
+      <Rule />
       <Reveal>
-        <p className="font-serif text-[1.85rem] leading-[1.2] tracking-[-0.01em] text-fg sm:text-[2.1rem]">
+        <p className="font-serif text-[1.7rem] leading-[1.22] tracking-[-0.01em] text-fg sm:text-[1.95rem]">
           {d.intro.split(":")[0]}: <em className="text-muted">{d.intro.split(":")[1]?.trim()}</em>
         </p>
       </Reveal>

@@ -22,7 +22,7 @@ export default function Contact() {
       <Reveal delay={0.08} className="mt-7 flex flex-wrap items-center gap-2.5">
         <Magnetic>
           <BookCall
-            label="Book a 15-min intro call"
+            label="Book a call · 15 or 30 min"
             className="group inline-flex h-11 items-center gap-2 rounded-full bg-fg px-5 text-sm font-medium text-bg transition-opacity hover:opacity-90"
           />
         </Magnetic>

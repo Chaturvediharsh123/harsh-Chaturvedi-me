@@ -68,7 +68,7 @@ export function openBooking() {
 
 type Props = { className?: string; label?: string };
 
-/** "Book a call" button: opens a Cal.com scheduling popup (Google Meet link included by Cal). */
+/** "Book a call" button: opens a Cal.com scheduling popup (Cal sends both sides the invite and video link). */
 export default function BookCall({ className, label = "Book a call" }: Props) {
   // Warm up the embed after the page is idle so the popup opens instantly.
   useEffect(() => {

@@ -422,7 +422,7 @@ export default function CastleBanner({ timeZone }: { timeZone: string }) {
   return (
     <div
       ref={wrapRef}
-      className="relative h-[240px] cursor-pointer overflow-hidden rounded-2xl border border-line bg-elev sm:h-[290px] lg:h-[340px]"
+      className="relative h-[210px] cursor-pointer overflow-hidden bg-elev sm:h-[250px]"
       role="img"
       aria-label="Animated scene: a castle on a cliff in the rain at night, with lightning, bats and fog"
     >
@@ -432,7 +432,7 @@ export default function CastleBanner({ timeZone }: { timeZone: string }) {
         <span className="hidden sm:inline">click for lightning</span>
       </div>
       <div className="pointer-events-none absolute right-4 bottom-3 text-right sm:right-6 sm:bottom-5">
-        <LocalTime timeZone={timeZone} seconds className="block font-serif text-[2.4rem] leading-none text-fg tabular-nums sm:text-[3.4rem]" />
+        <LocalTime timeZone={timeZone} seconds className="block font-serif text-[2.2rem] leading-none text-fg tabular-nums sm:text-[3rem]" />
         <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">India · IST</span>
       </div>
     </div>

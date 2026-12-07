@@ -13,7 +13,7 @@ export const portfolioData: PortfolioData = {
   linkedin: "https://www.linkedin.com/in/harsh-chaturvedi-537589292/",
   resume: "/resume.pdf",
   // Your Cal.com event, as "username/event-slug". Until it is set, "Book a call" opens email instead.
-  calLink: "",
+  calLink: "harsh-chaturvedi-dvjg4d",
   intro:
     "I build AI systems end to end: retrieval pipelines, agents, computer vision, and the FastAPI backends that put them in front of people.",
   experiences: [

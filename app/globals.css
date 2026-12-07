@@ -5,14 +5,14 @@
 /* ── Palette: near-black / near-white, one accent. ───────────────────────── */
 :root,
 [data-theme="dark"] {
-  --bg: #0c0b09;
-  --bg-elev: #13120f;
-  --bg-soft: #1a1915;
-  --fg: #ecebe6;
-  --muted: #96938b;
-  --subtle: #5f5c55;
-  --line: #211f1b;
-  --line-strong: #302d28;
+  --bg: #050505;
+  --bg-elev: #0b0b0b;
+  --bg-soft: #141414;
+  --fg: #ededec;
+  --muted: #8e8e8b;
+  --subtle: #5b5b58;
+  --line: #1c1c1c;
+  --line-strong: #2c2c2c;
   --accent: #c6f36b;
   --accent-text: #c6f36b;
   --accent-fg: #0a0a0a;
@@ -21,14 +21,14 @@
 }
 
 [data-theme="light"] {
-  --bg: #f6f4ef;
-  --bg-elev: #fbfaf7;
-  --bg-soft: #eeebe4;
-  --fg: #171612;
-  --muted: #6b675f;
-  --subtle: #a29d93;
-  --line: #e4e0d7;
-  --line-strong: #d3cec3;
+  --bg: #fafaf9;
+  --bg-elev: #ffffff;
+  --bg-soft: #f0f0ee;
+  --fg: #111110;
+  --muted: #62625f;
+  --subtle: #a1a19d;
+  --line: #e6e6e3;
+  --line-strong: #d2d2ce;
   --accent: #c6f36b;
   --accent-text: #4b7a0e;
   --accent-fg: #0a0a0a;
@@ -106,6 +106,37 @@ body::after {
   outline-offset: 3px;
   border-radius: 6px;
 }
+
+/* ── The dotted frame: column edges and full-width rules between sections. */
+.frame {
+  background-image:
+    linear-gradient(to bottom, var(--line-strong) 50%, transparent 50%),
+    linear-gradient(to bottom, var(--line-strong) 50%, transparent 50%);
+  background-size: 1px 6px, 1px 6px;
+  background-position: left top, right top;
+  background-repeat: repeat-y;
+}
+@media (max-width: 639px) { .frame { background-image: none; } }
+.rule-dots {
+  background-image: linear-gradient(to right, var(--line-strong) 50%, transparent 50%);
+  background-size: 6px 1px;
+  background-repeat: repeat-x;
+}
+/* small "+" where a rule meets the frame */
+.cross {
+  position: absolute;
+  top: 0;
+  width: 11px;
+  height: 11px;
+  translate: -50% -50%;
+}
+.cross::before, .cross::after {
+  content: "";
+  position: absolute;
+  background: var(--subtle);
+}
+.cross::before { left: 5px; top: 0; width: 1px; height: 11px; }
+.cross::after { top: 5px; left: 0; height: 1px; width: 11px; }
 
 /* ── Dashed column rules, like a notebook margin. ─────────────────────── */
 .rule-x {
