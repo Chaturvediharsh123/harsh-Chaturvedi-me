@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { Command, Github, Linkedin, Mail, Menu } from "lucide-react";
+import XIcon from "@/components/ui/XIcon";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import BookCall from "@/components/ui/BookCall";
@@ -107,6 +108,7 @@ export default function Header() {
           {[
             { label: "GitHub", href: d.github, icon: Github },
             { label: "LinkedIn", href: d.linkedin, icon: Linkedin },
+            { label: "X", href: d.twitter, icon: XIcon },
           ].map(({ label, href, icon: Icon }) => (
             <a
               key={label}

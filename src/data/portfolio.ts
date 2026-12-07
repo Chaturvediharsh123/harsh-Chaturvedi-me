@@ -11,6 +11,7 @@ export const portfolioData: PortfolioData = {
   github: "https://github.com/Chaturvediharsh123",
   githubUser: "Chaturvediharsh123",
   linkedin: "https://www.linkedin.com/in/harsh-chaturvedi-537589292/",
+  twitter: "https://x.com/Harshchaturv",
   // Your Cal.com event, as "username/event-slug". Until it is set, "Book a call" opens email instead.
   calLink: "harsh-chaturvedi-dvjg4d",
   intro:
@@ -83,6 +84,7 @@ export const portfolioData: PortfolioData = {
   socials: [
     { name: "GitHub", url: "https://github.com/Chaturvediharsh123", handle: "Chaturvediharsh123" },
     { name: "LinkedIn", url: "https://www.linkedin.com/in/harsh-chaturvedi-537589292/", handle: "harsh-chaturvedi" },
+    { name: "X", url: "https://x.com/Harshchaturv", handle: "@Harshchaturv" },
     { name: "Email", url: "mailto:chaturvediharsh123@gmail.com", handle: "chaturvediharsh123@gmail.com" },
   ],
 };

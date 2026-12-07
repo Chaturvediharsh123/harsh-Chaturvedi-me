@@ -37,7 +37,7 @@ export default function Contact() {
           className="inline-flex h-10 items-center gap-2 rounded-full border border-line-strong px-4 text-sm text-muted transition-colors hover:border-line-strong hover:text-fg"
         />
       </Reveal>
-      <Reveal delay={0.14} className="mt-10 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-3">
+      <Reveal delay={0.14} className="mt-10 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2">
         {d.socials.map((s) => (
           <a
             key={s.name}

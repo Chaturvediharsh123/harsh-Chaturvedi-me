@@ -11,16 +11,16 @@ import {
   Mail,
   Moon,
   Search,
-  type LucideIcon,
 } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { type ComponentType, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { openBooking } from "@/components/ui/BookCall";
 import { sections } from "@/data/sections";
 import { portfolioData } from "@/data/portfolio";
 import { toggleTheme } from "@/lib/theme";
+import XIcon from "@/components/ui/XIcon";
 import { cn } from "@/lib/utils";
 
-type Item = { id: string; group: string; label: string; hint?: string; icon: LucideIcon; run: () => void };
+type Item = { id: string; group: string; label: string; hint?: string; icon: ComponentType<{ size?: number | string; className?: string }>; run: () => void };
 
 export function openCommandMenu() {
   window.dispatchEvent(new Event("open-cmdk"));
@@ -66,6 +66,7 @@ export default function CommandMenu() {
       },
       { id: "github", group: "Links", label: "GitHub", icon: Github, run: () => window.open(portfolioData.github, "_blank") },
       { id: "linkedin", group: "Links", label: "LinkedIn", icon: Linkedin, run: () => window.open(portfolioData.linkedin, "_blank") },
+      { id: "twitter", group: "Links", label: "X (Twitter)", icon: XIcon, run: () => window.open(portfolioData.twitter, "_blank") },
     ],
     [],
   );

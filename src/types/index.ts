@@ -60,6 +60,7 @@ export interface PortfolioData {
   github: string;
   githubUser: string;
   linkedin: string;
+  twitter: string;
   /** Cal.com booking link, e.g. "your-username/intro-call". Empty falls back to email. */
   calLink: string;
   intro: string;
